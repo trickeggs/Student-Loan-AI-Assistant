@@ -1,0 +1,105 @@
+{
+  "users": [
+    {
+      "user_id": "user-001",
+      "roles": ["student"]
+    },
+    {
+      "user_id": "user-002",
+      "roles": ["student"]
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "session-001",
+      "user_id": "user-001",
+      "active": true
+    },
+    {
+      "session_id": "session-002",
+      "user_id": "user-002",
+      "active": true
+    },
+    {
+      "session_id": "session-expired",
+      "user_id": "user-001",
+      "active": false
+    }
+  ],
+  "applications": [
+    {
+      "application_id": "TPD-1001",
+      "user_id": "user-001",
+      "status_code": "waiting_materials",
+      "missing_document_ids": ["income-proof", "identity-proof"]
+    },
+    {
+      "application_id": "TPD-2002",
+      "user_id": "user-002",
+      "status_code": "under_review",
+      "missing_document_ids": []
+    },
+    {
+      "application_id": "TPD-1004",
+      "user_id": "user-001",
+      "status_code": "waiting_materials",
+      "missing_document_ids": ["income-proof"]
+    },
+    {
+      "application_id": "TPD-1005",
+      "user_id": "user-001",
+      "status_code": "waiting_materials",
+      "missing_document_ids": ["income-proof", "income-proof", "identity-proof"]
+    },
+    {
+      "application_id": "TPD-1006",
+      "user_id": "user-001",
+      "status_code": "waiting_materials",
+      "missing_document_ids": ["income-proof", "identity-proof", "tax-proof"]
+    }
+  ],
+  "loans": [
+    {
+      "account_last4": "4242",
+      "user_id": "user-001",
+      "payment_status_code": "payment_issue",
+      "servicer_message": "The most recent payment has not been matched to the account."
+    },
+    {
+      "account_last4": "7373",
+      "user_id": "user-002",
+      "payment_status_code": "current",
+      "servicer_message": "Payments are current."
+    }
+  ],
+  "policies": [
+    {
+      "evidence_id": "policy-studentaid-materials-v1",
+      "title": "Supporting documents for a waiting-materials application",
+      "source_uri": "local-simulated://studentaid/policy/supporting-documents-v1",
+      "content": "When an application is waiting for materials, the applicant must provide every document listed in the application notice. Income and identity evidence must match the applicant record.",
+      "tags": ["waiting_materials", "income-proof", "identity-proof"]
+    },
+    {
+      "evidence_id": "policy-studentaid-payment-issue-v1",
+      "title": "Escalation for an unmatched loan payment",
+      "source_uri": "local-simulated://studentaid/policy/payment-issue-v1",
+      "content": "An unmatched payment should be investigated with the loan servicer. A support ticket may be created only after the account owner confirms the case summary.",
+      "tags": ["payment_issue", "loan", "support-ticket"]
+    }
+  ],
+  "document_rules": [
+    {
+      "status_code": "waiting_materials",
+      "document_id": "income-proof",
+      "label": "Income evidence",
+      "evidence_id": "policy-studentaid-materials-v1"
+    },
+    {
+      "status_code": "waiting_materials",
+      "document_id": "identity-proof",
+      "label": "Identity evidence",
+      "evidence_id": "policy-studentaid-materials-v1"
+    }
+  ]
+}

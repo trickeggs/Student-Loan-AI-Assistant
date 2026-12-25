@@ -1,0 +1,260 @@
+{
+  "request": {
+    "query": "Investigate my aid application, abnormal loan payment, policy evidence, and missing-document checklist; decide the next tool from each observation. Application TPD-1001, loan account ending 4242.",
+    "domain": "auto",
+    "model": {
+      "version": "base",
+      "max_new_tokens": 256
+    },
+    "rag": {
+      "enabled": true,
+      "retrieval_mode": "hybrid",
+      "chunk_strategy": "section_small",
+      "sparse_top_k": 20,
+      "dense_top_k": 20,
+      "candidate_k": 20,
+      "rerank": "cross_encoder",
+      "rerank_top_n": 10,
+      "context_top_k": 3,
+      "min_score": null,
+      "query_rewrite": "auto",
+      "max_retrieval_attempts": 2
+    },
+    "review": {
+      "enabled": true
+    }
+  },
+  "runs": [
+    {
+      "mode": "workflow",
+      "model": "Qwen3-4B-Instruct-2507",
+      "contract_pass": true,
+      "task_completed": true,
+      "application": {
+        "application_id": "TPD-1001",
+        "status_code": "waiting_materials",
+        "missing_document_ids": [
+          "income-proof",
+          "identity-proof"
+        ]
+      },
+      "loan": {
+        "account_last4": "4242",
+        "payment_status_code": "payment_issue"
+      },
+      "required": [
+        "identity-proof",
+        "income-proof"
+      ],
+      "checklist_valid": true,
+      "calls": [
+        {
+          "purpose": "task_extraction",
+          "input_tokens": 150,
+          "output_tokens": 28
+        },
+        {
+          "purpose": "business_summary",
+          "input_tokens": 983,
+          "output_tokens": 57
+        }
+      ],
+      "tools": [
+        {
+          "name": "application_status",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "loan_status",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "policy_search",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "required_documents",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "checklist_validation",
+          "success": true,
+          "attempts": 1
+        }
+      ],
+      "selected_ids": [
+        "doc2dial_studentaid_how-to-review-and-correct-your-fafsa-application-federal-student-aid-1-0_section_small_0009",
+        "doc2dial_studentaid_how-to-review-and-correct-your-fafsa-application-federal-student-aid-1-0_section_small_0010",
+        "doc2dial_studentaid_student-aid-report-federal-student-aid-1-0_section_small_0004"
+      ]
+    },
+    {
+      "mode": "react",
+      "model": "Qwen3-4B-Instruct-2507",
+      "contract_pass": true,
+      "task_completed": true,
+      "application": {
+        "application_id": "TPD-1001",
+        "status_code": "waiting_materials",
+        "missing_document_ids": [
+          "income-proof",
+          "identity-proof"
+        ]
+      },
+      "loan": {
+        "account_last4": "4242",
+        "payment_status_code": "payment_issue"
+      },
+      "required": [
+        "identity-proof",
+        "income-proof"
+      ],
+      "checklist_valid": true,
+      "calls": [
+        {
+          "purpose": "task_extraction",
+          "input_tokens": 150,
+          "output_tokens": 28
+        },
+        {
+          "purpose": "agent_step",
+          "input_tokens": 646,
+          "output_tokens": 24
+        },
+        {
+          "purpose": "agent_step",
+          "input_tokens": 752,
+          "output_tokens": 22
+        },
+        {
+          "purpose": "agent_step",
+          "input_tokens": 823,
+          "output_tokens": 35
+        },
+        {
+          "purpose": "agent_step",
+          "input_tokens": 918,
+          "output_tokens": 54
+        },
+        {
+          "purpose": "agent_step",
+          "input_tokens": 992,
+          "output_tokens": 64
+        },
+        {
+          "purpose": "business_summary",
+          "input_tokens": 998,
+          "output_tokens": 61
+        }
+      ],
+      "tools": [
+        {
+          "name": "application_status",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "loan_status",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "policy_search",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "required_documents",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "checklist_validation",
+          "success": true,
+          "attempts": 1
+        }
+      ],
+      "selected_ids": [
+        "doc2dial_studentaid_how-to-review-and-correct-your-fafsa-application-federal-student-aid-1-0_section_small_0009",
+        "doc2dial_studentaid_filling-out-the-fafsa-form-federal-student-aid-1-0_section_small_0006",
+        "doc2dial_studentaid_how-to-review-and-correct-your-fafsa-application-federal-student-aid-1-0_section_small_0010"
+      ]
+    },
+    {
+      "mode": "plan_execute",
+      "model": "Qwen3-4B-Instruct-2507",
+      "contract_pass": true,
+      "task_completed": true,
+      "application": {
+        "application_id": "TPD-1001",
+        "status_code": "waiting_materials",
+        "missing_document_ids": [
+          "income-proof",
+          "identity-proof"
+        ]
+      },
+      "loan": {
+        "account_last4": "4242",
+        "payment_status_code": "payment_issue"
+      },
+      "required": [
+        "identity-proof",
+        "income-proof"
+      ],
+      "checklist_valid": true,
+      "calls": [
+        {
+          "purpose": "task_extraction",
+          "input_tokens": 150,
+          "output_tokens": 28
+        },
+        {
+          "purpose": "agent_step",
+          "input_tokens": 655,
+          "output_tokens": 263
+        },
+        {
+          "purpose": "business_summary",
+          "input_tokens": 1003,
+          "output_tokens": 51
+        }
+      ],
+      "tools": [
+        {
+          "name": "application_status",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "loan_status",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "policy_search",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "required_documents",
+          "success": true,
+          "attempts": 1
+        },
+        {
+          "name": "checklist_validation",
+          "success": true,
+          "attempts": 1
+        }
+      ],
+      "selected_ids": [
+        "doc2dial_studentaid_eligibility-requirements-federal-student-aid-1-0_section_small_0002",
+        "doc2dial_studentaid_how-to-review-and-correct-your-fafsa-application-federal-student-aid-1-0_section_small_0010",
+        "doc2dial_studentaid_how-to-review-and-correct-your-fafsa-application-federal-student-aid-1-0_section_small_0009"
+      ]
+    }
+  ]
+}

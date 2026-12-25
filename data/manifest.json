@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "knowledge": {
+    "dataset": "IBM/doc2dial",
+    "version": "1.0.1",
+    "domain": "studentaid",
+    "dataset_card": "https://huggingface.co/datasets/IBM/doc2dial",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "archive_url": "https://doc2dial.github.io/file/doc2dial_v1.0.1.zip",
+    "documents": 92,
+    "studentaid_sha256_canonical": "56beb7046f6e5325bf9bbb2cf9acc184e7a23d61a69844df9bff058cb499a012",
+    "views": {
+      "section_small": {
+        "records": 978,
+        "sha256_lf": "806efc36b22b56b7d85e779581d2d1f266dd1e58be2b4707fd793706c09d61be"
+      },
+      "section_medium": {
+        "records": 758,
+        "sha256_lf": "fa3f1cda58f86e0902be718144b5e30866469b3894c8ae13e1851ddbdeee866c"
+      },
+      "span_atomic": {
+        "records": 6231,
+        "sha256_lf": "17cda14be38df3164dae4cb8300ef5ca6856b0b90e9ae46a9556aaec56beb675"
+      }
+    }
+  },
+  "included": {
+    "knowledge/loan_examples.jsonl": {
+      "records": 10,
+      "sha256_lf": "42106736a8c8f47c82bf777e80c1b190f7569fead51680e1c8dee2f489391cc2"
+    },
+    "training/sft_examples.jsonl": {
+      "records": 6,
+      "sha256_lf": "8f066a85f8557ba55bb10d30292add17253eb550e99a78a968f6043d8b255706"
+    },
+    "training/preference_examples.jsonl": {
+      "records": 6,
+      "sha256_lf": "c61c568bd54f3ce18528ce345789b4acadbdd1457b4b26d1931b7c4f830aa32a"
+    },
+    "case_resolution/seed_v1.json": {
+      "tables": {
+        "users": 2,
+        "sessions": 3,
+        "applications": 5,
+        "loans": 2,
+        "policies": 2,
+        "document_rules": 2
+      },
+      "sha256_lf": "eb688c4be9da75cc8f5c151ceeb6744052a665b8f8793cdcddc913bc95d9a548"
+    },
+    "eval/scenarios.json": {
+      "cases": 12,
+      "steps": 28,
+      "sha256_lf": "ccfc3f1f5ea001149f247f7dded6fd5dff024a31eee2df81e0a9fcd8e000289f"
+    }
+  }
+}

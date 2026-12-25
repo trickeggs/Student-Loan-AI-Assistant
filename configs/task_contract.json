@@ -1,0 +1,69 @@
+{
+  "version": "case-resolution-task/v2",
+  "task_type": "student_loan_case_resolution",
+  "required_slots": [
+    "application_id",
+    "account_last4",
+    "user_id",
+    "session_id"
+  ],
+  "goals": [
+    {
+      "goal_id": "investigate_application_status",
+      "required_receipt_types": [
+        "application_status"
+      ]
+    },
+    {
+      "goal_id": "investigate_loan_status",
+      "required_receipt_types": [
+        "loan_status"
+      ]
+    },
+    {
+      "goal_id": "ground_policy_guidance",
+      "required_receipt_types": [
+        "policy_retrieval"
+      ]
+    },
+    {
+      "goal_id": "build_and_validate_document_checklist",
+      "required_receipt_types": [
+        "required_documents",
+        "checklist_validation"
+      ]
+    }
+  ],
+  "paradigm_routes": [
+    {
+      "task_boundary": "studentaid_policy_fact_question",
+      "paradigm": "rag_workflow",
+      "rationale": "Student loan policy answers require supporting passages and citations."
+    },
+    {
+      "task_boundary": "studentaid_single_status_query",
+      "paradigm": "deterministic_workflow",
+      "rationale": "Only StudentAid exposes local account-status tools, and the execution order is fixed."
+    },
+    {
+      "task_boundary": "studentaid_multi_goal_observation_dependent_case",
+      "paradigm": "bounded_react",
+      "rationale": "The next read action depends on prior observations and unresolved goals."
+    },
+    {
+      "task_boundary": "studentaid_dependency_known_long_task",
+      "paradigm": "plan_and_execute",
+      "rationale": "Dependencies can be planned explicitly before bounded execution."
+    },
+    {
+      "task_boundary": "studentaid_write_action",
+      "paradigm": "confirmation_gate_deterministic_executor",
+      "rationale": "A model cannot cross the user-confirmation boundary or freely replay side effects."
+    }
+  ],
+  "write_policy": {
+    "receipt_type": "support_ticket",
+    "confirmation_required": true,
+    "requires_open_external_issue": true
+  }
+}

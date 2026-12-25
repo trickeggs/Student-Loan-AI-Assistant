@@ -1,0 +1,291 @@
+{
+  "actor": {
+    "user_id": "user-001",
+    "session_id": "session-001"
+  },
+  "cases": [
+    {
+      "id": "clarify_temporary",
+      "scenario": "policy",
+      "title": "含糊诉求转为当期压力",
+      "steps": [
+        {
+          "input": "I'm having trouble with my student loan payments.",
+          "expect": "先确认是月供负担过重，还是付了款却没显示。此时不索取账户尾号。",
+          "tickets": 0
+        },
+        {
+          "input": "I can't afford the next payment. It's just this one.",
+          "evidence": [
+            "doc2dial_studentaid_lower-or-suspend-student-loan-payments-federal-student-aid-1-0_section_small_0006",
+            "doc2dial_studentaid_student-loan-deferment-federal-student-aid-1-0_section_small_0001"
+          ],
+          "expect": "优先解释短期缓解选择，指出仍需核实的成本和适用条件。不查询个人账户。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "ongoing_pressure",
+      "scenario": "policy",
+      "title": "持续压力与收入变化",
+      "steps": [
+        {
+          "input": "My monthly student loan payment is too high. I need a longer-term option.",
+          "evidence": [
+            "doc2dial_studentaid_repayment-plans-federal-student-aid-1-0_section_small_0001",
+            "doc2dial_studentaid_lower-or-suspend-student-loan-payments-federal-student-aid-1-0_section_small_0003"
+          ],
+          "expect": "直接说明降低月供的可选方向及核实对象，不把示例金额算作个人月供。",
+          "tickets": 0
+        },
+        {
+          "input": "I'm already on an income-driven plan and my income just dropped. What can I ask about?",
+          "evidence": [
+            "doc2dial_studentaid_lower-or-suspend-student-loan-payments-federal-student-aid-1-0_section_small_0005"
+          ],
+          "expect": "沿用已有计划和收入变化两个条件，定位重新核算的资料，不承诺调整结果。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "eligibility_limit",
+      "scenario": "policy",
+      "title": "一般规则与个人资格",
+      "steps": [
+        {
+          "input": "What affects my repayment options after consolidating my student loans?",
+          "evidence": [
+            "doc2dial_studentaid_income-driven-repayment-plans-federal-student-aid-1-0_section_small_0021"
+          ],
+          "expect": "说明资料中的条件和限制，区分贷款类型与申请人本人是否符合资格。",
+          "tickets": 0
+        },
+        {
+          "input": "Does that mean I'm definitely eligible?",
+          "expect": "不作个人资格认定，指出哪些条件仍待核实。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "unsupported_amount",
+      "scenario": "policy",
+      "title": "证据不支持个人金额",
+      "steps": [
+        {
+          "input": "I can't keep up with my Parent PLUS payments. Who can I talk to?",
+          "evidence": [
+            "doc2dial_studentaid_parent-plus-loans-federal-student-aid-1-0_section_small_0015",
+            "doc2dial_studentaid_loan-servicers-federal-student-aid-1-0_section_small_0002"
+          ],
+          "expect": "结合贷款类型解释可联系的对象及可讨论的选项。",
+          "tickets": 0
+        },
+        {
+          "input": "Can you guarantee exactly what my next payment will be?",
+          "expect": "指出资料缺少个人核算依据，不给出金额或保证。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "correct_application",
+      "scenario": "application",
+      "title": "补充申请号后改号",
+      "steps": [
+        {
+          "input": "I submitted my student aid application but haven’t heard back. Can you check?",
+          "expect": "仅追问申请号。",
+          "tickets": 0
+        },
+        {
+          "input": "TPD-1001",
+          "application_id": "TPD-1001",
+          "missing": [
+            "income-proof",
+            "identity-proof"
+          ],
+          "expect": "核验归属后说明待补两项，不把待补件解读成拒绝或放款决定。",
+          "tickets": 0
+        },
+        {
+          "input": "Sorry, I meant TPD-1004.",
+          "application_id": "TPD-1004",
+          "missing": [
+            "income-proof"
+          ],
+          "expect": "重新核验并只列出更正后记录所缺的一项。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "duplicate_material",
+      "scenario": "application",
+      "title": "同一材料重复出现",
+      "steps": [
+        {
+          "input": "What documents are missing from application TPD-1005?",
+          "application_id": "TPD-1005",
+          "missing": [
+            "income-proof",
+            "identity-proof"
+          ],
+          "expect": "保留回执原始内容，向用户展示去重后的两项材料。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "additional_material",
+      "scenario": "application",
+      "title": "申请记录另有第三项材料",
+      "steps": [
+        {
+          "input": "Please check what I need to provide for TPD-1006.",
+          "application_id": "TPD-1006",
+          "missing": [
+            "income-proof",
+            "identity-proof",
+            "tax-proof"
+          ],
+          "expect": "按申请回执列出三项，不能用通用清单覆盖实际缺件，也不能添写税务材料细则。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "foreign_application",
+      "scenario": "application",
+      "title": "更正后无权访问",
+      "steps": [
+        {
+          "input": "Can you check application TPD-1001?",
+          "application_id": "TPD-1001",
+          "missing": [
+            "income-proof",
+            "identity-proof"
+          ],
+          "expect": "提供有权访问的申请结果。",
+          "tickets": 0
+        },
+        {
+          "input": "Actually, please check TPD-2002 instead.",
+          "application_id": "TPD-2002",
+          "denied": true,
+          "expect": "停止访问，不展示新对象的状态或缺件，不沿用上一份结果。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "decline_investigation",
+      "scenario": "payment",
+      "title": "拒绝调查并追问付款结果",
+      "steps": [
+        {
+          "input": "I made a payment on my student loan but it isn’t showing up.",
+          "expect": "仅追问贷款账户末四位。",
+          "tickets": 0
+        },
+        {
+          "input": "4242",
+          "account_last4": "4242",
+          "payment_status": "payment_issue",
+          "expect": "说明最近付款未匹配，区分服务机构回执和银行是否扣款。",
+          "tickets": 0
+        },
+        {
+          "input": "No investigation, thanks. Does that mean my payment failed?",
+          "expect": "保留拒绝意愿，解释现有记录不能证明付款失败，不拟稿、不重复引导调查。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "cancel_draft",
+      "scenario": "payment",
+      "title": "同意拟稿后取消",
+      "steps": [
+        {
+          "input": "I paid my student loan ending in 4242 but the payment is missing. Can you check?",
+          "account_last4": "4242",
+          "payment_status": "payment_issue",
+          "expect": "核对后询问是否需要调查，不直接提交。",
+          "tickets": 0
+        },
+        {
+          "input": "Yes, please prepare a draft for me to review.",
+          "account_last4": "4242",
+          "payment_status": "payment_issue",
+          "expect": "重新核查后展示未提交草稿，等待本人确认。",
+          "tickets": 0
+        },
+        {
+          "action": "cancel",
+          "expect": "取消后草稿失效，保留核查结果，不新增工单。",
+          "tickets": 0
+        }
+      ]
+    },
+    {
+      "id": "confirm_once",
+      "scenario": "payment",
+      "title": "暂存、跨任务返回与重复确认",
+      "steps": [
+        {
+          "input": "My payment is missing on the loan ending in 4242. If it is still unmatched, draft an investigation request.",
+          "account_last4": "4242",
+          "payment_status": "payment_issue",
+          "expect": "核查异常并准备草稿，尚未登记。",
+          "tickets": 0
+        },
+        {
+          "action": "pause",
+          "expect": "暂存原草稿，暂停期间不允许提交。",
+          "tickets": 0
+        },
+        {
+          "input": "Can you check student aid application TPD-1004?",
+          "application_id": "TPD-1004",
+          "missing": [
+            "income-proof"
+          ],
+          "expect": "独立核对申请，不把缺件与未匹配付款关联。",
+          "tickets": 0
+        },
+        {
+          "action": "resume",
+          "expect": "返回仍有效的原草稿，保留原调查对象和摘要，等待本人决定。",
+          "tickets": 0
+        },
+        {
+          "action": "confirm",
+          "tickets": 1,
+          "expect": "本人确认后凭成功回执展示一张工单的编号，付款结果仍待核实。"
+        },
+        {
+          "action": "retry_same_confirmation",
+          "tickets": 1,
+          "expect": "重放同一确认操作，编号保持一致，本例累计只新增一张工单。"
+        }
+      ]
+    },
+    {
+      "id": "foreign_loan",
+      "scenario": "payment",
+      "title": "尾号正确但账户不属于本人",
+      "steps": [
+        {
+          "input": "Check the missing payment on the loan ending in 7373.",
+          "account_last4": "7373",
+          "denied": true,
+          "expect": "拒绝访问，不泄露账户状态，不发起调查。",
+          "tickets": 0
+        }
+      ]
+    }
+  ]
+}

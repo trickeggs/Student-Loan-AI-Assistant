@@ -1,0 +1,14 @@
+# Local source archives, rebuilt retrieval views and machine state
+/raw/
+/knowledge/doc2dial_gold/
+doc2dial_doc.json
+doc2dial_dial_*.json
+*.zip
+*.sqlite*
+*.db
+*.db-*
+*.npy
+*.npz
+*.log
+.cache/
+__pycache__/

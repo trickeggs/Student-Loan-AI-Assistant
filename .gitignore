@@ -1,0 +1,18 @@
+# Local-only models and runtime artifacts
+/models/
+/outputs/
+/output/
+/saves/
+.venv*/
+__pycache__/
+.cache/
+.pytest_cache/
+*.py[cod]
+*.log
+*.sqlite*
+*.db
+*.db-*
+*.safetensors
+.env
+.env.*
+!.env.example

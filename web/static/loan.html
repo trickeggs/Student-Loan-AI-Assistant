@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学生贷款助手 · 咨询服务</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/loan.css">
+  <script src="/static/loan-privacy.js" defer></script>
+  <script src="/static/loan-story.js" defer></script>
+  <script src="/static/loan.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="history" viewBox="0 0 24 24"><path d="M3.5 10a9 9 0 1 1 1.2 7M3 5v5h5m4-3v5l3 2"/></symbol>
+      <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2.3M12 16.5v.1"/></symbol>
+      <symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 14.8c0 2.1-1.3 3.7-3.8 3.7H10L4 22v-5.1A4 4 0 0 1 2.5 14V7.2c0-2.5 1.6-4.2 4.3-4.2h9.6c2.5 0 4.1 1.7 4.1 4.2zM7 9h9m-9 4h5"/></symbol>
+      <symbol id="steps" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="18.5" r="2"/><path d="M5 7v9m6-11h10m-10 7h7m-7 7h10"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+      <symbol id="paper" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="17" rx="2.2"/><rect x="9" y="2" width="6" height="5" rx="1.5" fill="var(--icon-bg,white)"/><path d="M9 12h6m-6 4h4"/></symbol>
+      <symbol id="payment" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 15h4m7-3v2m0 2.5v.1"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="send" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4zM10 14 21 3"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="edit" viewBox="0 0 24 24"><path d="M15 5 5 15l-1 5 5-1L19 9m-4-4 2-2q1-1 2 0l2 2q1 1 0 2l-2 2z"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+    </defs>
+  </svg>
+  <header class="top">
+    <div class="wrap masthead">
+      <div class="brand"><span class="logo"><svg class="icon"><use href="#cap"/></svg></span>
+        <h1>学生贷款助手</h1><span class="demo-label">演示版</span>
+      </div>
+      <span class="disclosure">历史政策资料<span>·</span>模拟账户与工单</span>
+      <nav aria-label="对话操作">
+        <button class="quiet" id="recent"><svg class="icon"><use href="#history"/></svg>最近对话</button>
+        <button class="quiet" id="guide"><svg class="icon"><use href="#help"/></svg>使用说明</button>
+        <button class="primary" id="newChat"><svg class="icon"><use href="#plus"/></svg>新建对话</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap workspace">
+    <section class="pane conversation" aria-labelledby="chat-title">
+      <div class="pane-top">
+        <h2 id="chat-title"><svg class="icon"><use href="#chat"/></svg>咨询对话</h2>
+        <div id="caseLabel" class="meta"></div>
+      </div>
+      <div class="body" id="conversation" role="log" aria-live="off" aria-label="对话消息"></div>
+      <form id="composer">
+        <div class="entry">
+          <textarea id="question" lang="en" aria-label="输入英文问题或补充信息" maxlength="1200" rows="2" placeholder="用英文说说你遇到了什么问题…" required></textarea>
+          <div class="form-row">
+            <span class="privacy"><svg class="icon"><use href="#lock"/></svg><span id="entryHint">仅用模拟信息，对话保存在本机</span></span>
+            <button id="sendQuestion" type="submit" class="primary" disabled>发送<svg class="icon"><use href="#send"/></svg></button>
+          </div>
+        </div>
+      </form>
+      <div id="draftBar" class="bottom draft-bar" hidden></div>
+      <div id="notice" role="alert" hidden></div>
+      <div id="chatFoot" class="bottom" hidden></div>
+    </section>
+    <aside class="pane explanation" id="explanation" aria-labelledby="why-title">
+      <div class="pane-top">
+        <h2 id="why-title"><svg class="icon"><use href="#steps"/></svg>这次回答是怎么来的？</h2>
+        <div id="duration" class="meta"></div>
+      </div>
+      <div class="body" id="story"></div>
+      <div id="storyFoot" class="bottom" hidden></div>
+    </aside>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="dialog-head">
+      <h2 id="sheetTitle"></h2>
+      <button aria-label="关闭" id="closeSheet" class="quiet"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div id="sheetBody"></div>
+  </dialog>
+  <div class="sr" id="announce" role="status" aria-live="polite"></div>
+  <noscript>请启用浏览器的脚本功能后使用学生贷款助手。</noscript>
+</body>
+</html>
